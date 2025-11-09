@@ -1,0 +1,782 @@
+<!DOCTYPE html><html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Start a Project - Mohamed Abdi</title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <style> * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    :root {
+        --primary: #3498db;
+        --secondary: #2c3e50;
+        --accent: #e74c3c;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --success: #27ae60;
+    }
+    
+    body {
+        line-height: 1.6;
+        color: #333;
+        background-color: #f9f9f9;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    /* Header & Navigation */
+    header {
+        background: var(--secondary);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+    }
+    
+    .logo a {
+        color: white;
+        text-decoration: none;
+    }
+    
+    .logo span {
+        color: var(--primary);
+    }
+    
+    .nav-links {
+        display: flex;
+        list-style: none;
+    }
+    
+    .nav-links li {
+        margin-left: 2rem;
+        position: relative;
+    }
+    
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+    }
+    
+    .nav-links a:hover {
+        color: var(--primary);
+    }
+    
+    .nav-links a.active {
+        color: var(--primary);
+    }
+    
+    .mobile-menu {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: white;
+    }
+    
+    /* Hero Section */
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 180px 0 100px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23ffffff"/></svg>');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.1;
+    }
+    
+    .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+    
+    .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2.5rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .btn {
+        display: inline-block;
+        background: var(--primary);
+        color: white;
+        padding: 14px 35px;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s;
+        font-weight: 600;
+        border: 2px solid var(--primary);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+        background: transparent;
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* Section Styling */
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        font-size: 2.5rem;
+        color: var(--secondary);
+        position: relative;
+        padding-bottom: 15px;
+    }
+    
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--primary);
+        border-radius: 2px;
+    }
+    
+    .section-subtitle {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 4rem;
+        color: #666;
+        font-size: 1.1rem;
+    }
+    
+    /* Project Form Section */
+    .project-form {
+        padding: 100px 0;
+        background: white;
+    }
+    
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .form-group {
+        margin-bottom: 2rem;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--secondary);
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+    
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+    
+    .service-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .service-option {
+        border: 2px solid #eee;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .service-option:hover {
+        border-color: var(--primary);
+        transform: translateY(-2px);
+    }
+    
+    .service-option.selected {
+        border-color: var(--primary);
+        background: rgba(52, 152, 219, 0.05);
+    }
+    
+    .service-icon {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+    
+    .budget-options {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+    }
+    
+    .budget-option {
+        flex: 1;
+        min-width: 120px;
+        border: 2px solid #eee;
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .budget-option:hover {
+        border-color: var(--primary);
+    }
+    
+    .budget-option.selected {
+        border-color: var(--primary);
+        background: rgba(52, 152, 219, 0.05);
+    }
+    
+    .timeline-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .timeline-option {
+        border: 2px solid #eee;
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .timeline-option:hover {
+        border-color: var(--primary);
+    }
+    
+    .timeline-option.selected {
+        border-color: var(--primary);
+        background: rgba(52, 152, 219, 0.05);
+    }
+    
+    .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .submit-btn:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+    }
+    
+    /* Contact Info */
+    .contact-info {
+        padding: 80px 0;
+        background: var(--light);
+    }
+    
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+    
+    .contact-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .contact-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+    
+    /* Footer */
+    footer {
+        background: var(--secondary);
+        color: white;
+        padding: 3rem 0 2rem;
+    }
+    
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .footer-logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+    
+    .footer-links h3, .footer-contact h3 {
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    .footer-links h3::after, .footer-contact h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--primary);
+    }
+    
+    .footer-links ul {
+        list-style: none;
+    }
+    
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+        color: var(--primary);
+    }
+    
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 1.5rem;
+    }
+    
+    .social-link {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    
+    .social-link:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+    }
+    
+    .copyright {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: #bbb;
+        font-size: 0.9rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--secondary);
+            flex-direction: column;
+            padding: 1rem 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-links.active {
+            display: flex;
+        }
+        
+        .nav-links li {
+            margin: 0;
+            text-align: center;
+            padding: 10px 0;
+        }
+        
+        .mobile-menu {
+            display: block;
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+        }
+        
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+        
+        .service-options {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .form-container {
+            padding: 2rem 1.5rem;
+        }
+        
+        .hero {
+            padding: 150px 0 80px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+</head> <body> <!-- Navigation --> <header> <nav class="container"> <div class="logo"><a href="index.html">Mohamed<span>Abdi</span></a></div> <ul class="nav-links"> <li><a href="index.html">Home</a></li> <li><a href="about.html">About Me</a></li> <li><a href="web-design.html">Web Design</a></li> <li><a href="data-analysis.html">Data Analysis</a></li> <li><a href="contact-form.html" class="active">Start Project</a></li> </ul> <div class="mobile-menu"> <i class="fas fa-bars"></i> </div> </nav> </header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Start Your Project</h1>
+        <p>Let's work together to bring your ideas to life with professional web design, data analysis, or custom information systems</p>
+    </div>
+</section>
+
+<!-- Project Form Section -->
+<section class="project-form" id="projectForm">
+    <div class="container">
+        <h2 class="section-title">Project Request Form</h2>
+        <p class="section-subtitle">Fill out the form below with your project details and I'll get back to you within 24 hours</p>
+        
+        <div class="form-container">
+            <form id="projectRequestForm">
+                <!-- Personal Information -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Company/Organization</label>
+                        <input type="text" class="form-control" name="company">
+                    </div>
+                </div>
+
+                <!-- Service Selection -->
+                <div class="form-group">
+                    <label class="form-label">What service do you need? *</label>
+                    <div class="service-options">
+                        <div class="service-option" data-service="web-design">
+                            <div class="service-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h4>Web Design & Development</h4>
+                            <p>Custom websites, web apps, e-commerce</p>
+                        </div>
+                        <div class="service-option" data-service="data-analysis">
+                            <div class="service-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h4>Data Analysis</h4>
+                            <p>Dashboards, reporting, visualization</p>
+                        </div>
+                        <div class="service-option" data-service="information-systems">
+                            <div class="service-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h4>Information Systems</h4>
+                            <p>Custom platforms, databases, GIS</p>
+                        </div>
+                        <div class="service-option" data-service="consulting">
+                            <div class="service-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h4>IT Consulting</h4>
+                            <p>Strategy, optimization, planning</p>
+                        </div>
+                    </div>
+                    <input type="hidden" name="serviceType" id="serviceType" required>
+                </div>
+
+                <!-- Project Details -->
+                <div class="form-group">
+                    <label class="form-label">Project Title *</label>
+                    <input type="text" class="form-control" name="projectTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Project Description *</label>
+                    <textarea class="form-control" name="projectDescription" placeholder="Please describe your project in detail, including goals, requirements, and any specific features needed..." required></textarea>
+                </div>
+
+                <!-- Budget & Timeline -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Estimated Budget *</label>
+                        <div class="budget-options">
+                            <div class="budget-option" data-budget="1000-5000">$1K - $5K</div>
+                            <div class="budget-option" data-budget="5000-15000">$5K - $15K</div>
+                            <div class="budget-option" data-budget="15000-30000">$15K - $30K</div>
+                            <div class="budget-option" data-budget="30000+">$30K+</div>
+                            <div class="budget-option" data-budget="discuss">To Discuss</div>
+                        </div>
+                        <input type="hidden" name="budgetRange" id="budgetRange" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Project Timeline *</label>
+                        <div class="timeline-options">
+                            <div class="timeline-option" data-timeline="2-4">2-4 Weeks</div>
+                            <div class="timeline-option" data-timeline="1-3">1-3 Months</div>
+                            <div class="timeline-option" data-timeline="3-6">3-6 Months</div>
+                            <div class="timeline-option" data-timeline="6+">6+ Months</div>
+                        </div>
+                        <input type="hidden" name="timeline" id="timeline" required>
+                    </div>
+                </div>
+
+                <!-- Additional Requirements -->
+                <div class="form-group">
+                    <label class="form-label">Specific Technologies/Platforms Required</label>
+                    <input type="text" class="form-control" name="technologies" placeholder="e.g., React, Power BI, WordPress, GIS, etc.">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Any existing systems or data sources?</label>
+                    <textarea class="form-control" name="existingSystems" placeholder="Describe any current systems, databases, or data sources that need integration..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">How did you hear about me?</label>
+                    <select class="form-control" name="referralSource">
+                        <option value="">Select an option</option>
+                        <option value="search">Search Engine</option>
+                        <option value="referral">Referral</option>
+                        <option value="social">Social Media</option>
+                        <option value="portfolio">Portfolio</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Project Request
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Info -->
+<section class="contact-info">
+    <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email</h3>
+                <p>primemohanad@gmail.com</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Phone</h3>
+                <p>+971 58 301 6522</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Location</h3>
+                <p>Dubai, UAE</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Response Time</h3>
+                <p>Within 24 Hours</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">Mohamed<span>Abdi</span></div>
+                <p>Professional Data Analyst & Web Developer with 11+ years of experience delivering digital solutions.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="mailto:primemohanad@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Me</a></li>
+                    <li><a href="web-design.html">Web Design</a></li>
+                    <li><a href="data-analysis.html">Data Analysis</a></li>
+                    <li><a href="contact-form.html">Start Project</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-envelope"></i> primemohanad@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +971 58 301 6522</p>
+                <p><i class="fas fa-map-marker-alt"></i> Dubai, UAE</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 Mohamed Abdi. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile Menu Toggle
+    document.querySelector('.mobile-menu').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Service Selection
+    document.querySelectorAll('.service-option').forEach(option => {
+        option.addEventListener('click', function() {
+            document.querySelectorAll('.service-option').forEach(opt => opt.classList.remove('selected'));
+            this.classList.add('selected');
+            document.getElementById('serviceType').value = this.getAttribute('data-service');
+        });
+    });
+
+    // Budget Selection
+    document.querySelectorAll('.budget-option').forEach(option => {
+        option.addEventListener('click', function() {
+            document.querySelectorAll('.budget-option').forEach(opt => opt.classList.remove('selected'));
+            this.classList.add('selected');
+            document.getElementById('budgetRange').value = this.getAttribute('data-budget');
+        });
+    });
+
+    // Timeline Selection
+    document.querySelectorAll('.timeline-option').forEach(option => {
+        option.addEventListener('click', function() {
+            document.querySelectorAll('.timeline-option').forEach(opt => opt.classList.remove('selected'));
+            this.classList.add('selected');
+            document.getElementById('timeline').value = this.getAttribute('data-timeline');
+        });
+    });
+
+    // Form Submission
+    document.getElementById('projectRequestForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate required selections
+        const serviceType = document.getElementById('serviceType').value;
+        const budgetRange = document.getElementById('budgetRange').value;
+        const timeline = document.getElementById('timeline').value;
+        
+        if (!serviceType || !budgetRange || !timeline) {
+            alert('Please select service type, budget range, and timeline.');
+            return;
+        }
+        
+        // Show success message
+        alert('Thank you for your project request! I will contact you within 24 hours to discuss your project.');
+        this.reset();
+        document.querySelectorAll('.service-option, .budget-option, .timeline-option').forEach(opt => {
+            opt.classList.remove('selected');
+        });
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.remove('active');
+        });
+    });
+</script>

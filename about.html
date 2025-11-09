@@ -1,0 +1,1234 @@
+<!DOCTYPE html><html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>About Me - Mohamed Abdi | Complete CV & Professional Profile</title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <style> /* Your existing CSS styles remain exactly the same */ * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    :root {
+        --primary: #3498db;
+        --secondary: #2c3e50;
+        --accent: #e74c3c;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --success: #27ae60;
+    }
+    
+    body {
+        line-height: 1.6;
+        color: #333;
+        background-color: #f9f9f9;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    /* Header & Navigation */
+    header {
+        background: var(--secondary);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+    }
+    
+    .logo a {
+        color: white;
+        text-decoration: none;
+    }
+    
+    .logo span {
+        color: var(--primary);
+    }
+    
+    .nav-links {
+        display: flex;
+        list-style: none;
+    }
+    
+    .nav-links li {
+        margin-left: 2rem;
+        position: relative;
+    }
+    
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+    }
+    
+    .nav-links a:hover {
+        color: var(--primary);
+    }
+    
+    .nav-links a.active {
+        color: var(--primary);
+    }
+    
+    .mobile-menu {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: white;
+    }
+    
+    /* Hero Section */
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 180px 0 100px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23ffffff"/></svg>');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.1;
+    }
+    
+    .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+    
+    .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2.5rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .btn {
+        display: inline-block;
+        background: var(--primary);
+        color: white;
+        padding: 14px 35px;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s;
+        font-weight: 600;
+        border: 2px solid var(--primary);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+        background: transparent;
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    .btn-outline {
+        background: transparent;
+        border: 2px solid white;
+        margin-left: 15px;
+    }
+    
+    .btn-outline:hover {
+        background: white;
+        color: var(--secondary);
+    }
+    
+    /* Section Styling */
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        font-size: 2.5rem;
+        color: var(--secondary);
+        position: relative;
+        padding-bottom: 15px;
+    }
+    
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--primary);
+        border-radius: 2px;
+    }
+    
+    .section-subtitle {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 4rem;
+        color: #666;
+        font-size: 1.1rem;
+    }
+    
+    /* Professional Summary */
+    .professional-summary {
+        padding: 100px 0;
+        background: white;
+    }
+    
+    .summary-content {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .summary-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 2rem;
+    }
+    
+    .highlight-box {
+        background: var(--light);
+        padding: 2rem;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary);
+        margin: 2rem 0;
+    }
+    
+    .highlight-box h3 {
+        color: var(--secondary);
+        margin-bottom: 1rem;
+    }
+    
+    .competencies-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .competency-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .competency-item i {
+        color: var(--success);
+    }
+    
+    /* Experience Section */
+    .experience {
+        padding: 100px 0;
+        background: var(--light);
+    }
+    
+    .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--primary);
+    }
+    
+    .timeline-item {
+        position: relative;
+        margin-bottom: 3rem;
+        padding-left: 80px;
+    }
+    
+    .timeline-date {
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: var(--primary);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    
+    .timeline-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .timeline-content h3 {
+        color: var(--secondary);
+        margin-bottom: 0.5rem;
+    }
+    
+    .timeline-content h4 {
+        color: var(--primary);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    
+    .responsibilities {
+        list-style: none;
+        margin-top: 1rem;
+    }
+    
+    .responsibilities li {
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .responsibilities li:last-child {
+        border-bottom: none;
+    }
+    
+    .responsibilities i {
+        color: var(--success);
+        margin-top: 5px;
+        flex-shrink: 0;
+    }
+    
+    /* Education & Certifications */
+    .education {
+        padding: 100px 0;
+        background: white;
+    }
+    
+    .education-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+    
+    .education-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        border-left: 4px solid var(--primary);
+    }
+    
+    .education-card h3 {
+        color: var(--secondary);
+        margin-bottom: 1rem;
+    }
+    
+    .education-meta {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .certifications {
+        margin-top: 3rem;
+    }
+    
+    .cert-list {
+        list-style: none;
+        margin-top: 1.5rem;
+    }
+    
+    .cert-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .cert-list li:last-child {
+        border-bottom: none;
+    }
+    
+    .cert-list i {
+        color: var(--success);
+    }
+    
+    /* Training Section */
+    .training {
+        padding: 100px 0;
+        background: var(--light);
+    }
+    
+    .training-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+    
+    .training-category {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .training-category h3 {
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--light);
+    }
+    
+    .training-list {
+        list-style: none;
+    }
+    
+    .training-list li {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .training-list li:last-child {
+        border-bottom: none;
+    }
+    
+    .training-list i {
+        color: var(--success);
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+    
+    /* Skills Section */
+    .skills {
+        padding: 100px 0;
+        background: white;
+    }
+    
+    .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    
+    .skill-category {
+        background: white;
+        padding: 2.5rem 2rem;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        border: 1px solid var(--light);
+    }
+    
+    .skill-category h3 {
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--light);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .skill-category h3 i {
+        color: var(--primary);
+    }
+    
+    .skill-list {
+        list-style: none;
+    }
+    
+    .skill-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .skill-list li:last-child {
+        border-bottom: none;
+    }
+    
+    .skill-list i {
+        color: var(--success);
+        margin-right: 10px;
+    }
+    
+    .skill-level {
+        background: var(--light);
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        color: var(--secondary);
+    }
+    
+    /* Contact Info */
+    .contact-info {
+        padding: 100px 0;
+        background: var(--light);
+    }
+    
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+    
+    .contact-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .contact-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .contact-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--primary);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: all 0.3s;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+    }
+    
+    .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .back-to-top:hover {
+        background: var(--secondary);
+        transform: translateY(-3px);
+    }
+    
+    /* Footer */
+    footer {
+        background: var(--secondary);
+        color: white;
+        padding: 3rem 0 2rem;
+    }
+    
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .footer-logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+    
+    .footer-links h3, .footer-contact h3 {
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    .footer-links h3::after, .footer-contact h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--primary);
+    }
+    
+    .footer-links ul {
+        list-style: none;
+    }
+    
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+        color: var(--primary);
+    }
+    
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 1.5rem;
+    }
+    
+    .social-link {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    
+    .social-link:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+    }
+    
+    .copyright {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: #bbb;
+        font-size: 0.9rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .hero h1 {
+            font-size: 2.8rem;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--secondary);
+            flex-direction: column;
+            padding: 1rem 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-links.active {
+            display: flex;
+        }
+        
+        .nav-links li {
+            margin: 0;
+            text-align: center;
+            padding: 10px 0;
+        }
+        
+        .mobile-menu {
+            display: block;
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+        }
+        
+        .timeline::before {
+            left: 20px;
+        }
+        
+        .timeline-item {
+            padding-left: 60px;
+        }
+        
+        .timeline-date {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .education-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .training-categories {
+            grid-template-columns: 1fr;
+        }
+        
+        .hero {
+            padding: 150px 0 80px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+</head> <body> <!-- Navigation --> <header> <nav class="container"> <div class="logo"><a href="index.html">Mohamed<span>Abdi</span></a></div> <ul class="nav-links"> <li><a href="index.html">Home</a></li> <li><a href="about.html" class="active">About Me</a></li> <li><a href="web-design.html">Web Design</a></li> <li><a href="data-analysis.html">Data Analysis</a></li> <li><a href="contact-form.html">Start Project</a></li> </ul> <div class="mobile-menu"> <i class="fas fa-bars"></i> </div> </nav> </header>
+
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>About Mohamed Abdi</h1>
+        <p>Data Analyst | Web Developer | Information Systems Specialist</p>
+        <p>11+ Years of Professional Experience in IT, Data Management & Digital Solutions</p>
+        <div class="btn-container">
+            <a href="assets/documents/cv/Mohamed-Abdi-CV.pdf" class="btn" download="Mohamed-Abdi-CV.pdf">
+                <i class="fas fa-download"></i> Download Full CV
+            </a>
+            <a href="contact-form.html" class="btn btn-outline">Start a Project</a>
+        </div>
+    </div>
+</section>
+
+<!-- Professional Summary -->
+<section class="professional-summary">
+    <div class="container">
+        <h2 class="section-title">Professional Summary</h2>
+        <div class="summary-content">
+            <div class="summary-text">
+                <p>A highly versatile and data-driven IT professional with over 11 years of comprehensive experience specializing in Data Management, Analytics, Business Intelligence, and Information Systems. With a robust foundation in IT Infrastructure, Database Design, and Digital Solutions.</p>
+                
+                <p>I bring a unique combination of technical expertise and strategic insight to optimize data operations, enhance reporting capabilities, and support enterprise-wide decision-making across humanitarian and business sectors.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h3>Core Competencies</h3>
+                <div class="competencies-grid">
+                    <div class="competency-item">
+                        <i class="fas fa-check"></i>
+                        <span>Data Operations & Workflow Optimization</span>
+                    </div>
+                    <div class="competency-item">
+                        <i class="fas fa-check"></i>
+                        <span>Data Architecture & Database Administration</span>
+                    </div>
+                    <div class="competency-item">
+                        <i class="fas fa-check"></i>
+                        <span>Business Intelligence & Reporting</span>
+                    </div>
+                    <div class="competency-item">
+                        <i class="fas fa-check"></i>
+                        <span>Data Analysis & Visualization</span>
+                    </div>
+                    <div class="competency-item">
+                        <i class="fas fa-check"></i>
+                        <span>Information Management Systems</span>
+                    </div>
+                    <div class="competency-item">
+                        <i class="fas fa-check"></i>
+                        <span>Data Governance & Security</span>
+                    </div>
+                    <div class="competency-item">
+                        <i class="fas fa-check"></i>
+                        <span>GIS & Spatial Analysis</span>
+                    </div>
+                    <div class="competency-item">
+                        <i class="fas fa-check"></i>
+                        <span>Cloud-Based Data Solutions</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-text">
+                <p>I have successfully led cross-functional teams on data-intensive projects, aligning IT and business strategies to deliver results in fast-paced, data-centric environments. My analytical mindset, strong attention to detail, and dedication to continuous improvement allow me to deliver high-impact outcomes while maintaining accuracy, efficiency, and data reliability.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section class="experience">
+    <div class="container">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline">
+            <!-- Current Experience -->
+            <div class="timeline-item">
+                <div class="timeline-date">Jan 2025 – Present</div>
+                <div class="timeline-content">
+                    <h3>Warehouse Associate (Data Problem Solving)</h3>
+                    <h4>CEVA Logistics, Dubai, Jebel Ali | UAE</h4>
+                    <ul class="responsibilities">
+                        <li><i class="fas fa-check"></i> Implement data-driven solutions for warehouse operations optimization</li>
+                        <li><i class="fas fa-check"></i> Analyze logistics data to identify bottlenecks and improve efficiency</li>
+                        <li><i class="fas fa-check"></i> Develop reporting systems for inventory management and tracking</li>
+                        <li><i class="fas fa-check"></i> Create data visualization dashboards for operational insights</li>
+                        <li><i class="fas fa-check"></i> Optimize supply chain processes through data analysis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Feb 2024 – Nov 2024</div>
+                <div class="timeline-content">
+                    <h3>Data Operator</h3>
+                    <h4>Somali Regional State Ministry of Information Communication & Technology Office, Jigjiga | Ethiopia</h4>
+                    <ul class="responsibilities">
+                        <li><i class="fas fa-check"></i> Managed government data systems and information flow</li>
+                        <li><i class="fas fa-check"></i> Implemented data quality assurance protocols</li>
+                        <li><i class="fas fa-check"></i> Developed automated reporting solutions for ministry operations</li>
+                        <li><i class="fas fa-check"></i> Maintained and updated regional information databases</li>
+                        <li><i class="fas fa-check"></i> Provided technical support for government IT systems</li>
+                        <li><i class="fas fa-check"></i> Coordinated data collection from various departments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Feb 2019 – Feb 2024</div>
+                <div class="timeline-content">
+                    <h3>Data Analyst & Information Management Associate</h3>
+                    <h4>UNHCR, Melkadida Sub-Office | Ethiopia</h4>
+                    <ul class="responsibilities">
+                        <li><i class="fas fa-check"></i> Designed and implemented data strategies aligned with organizational goals</li>
+                        <li><i class="fas fa-check"></i> Managed data collection, storage, and protection ensuring security and quality</li>
+                        <li><i class="fas fa-check"></i> Conducted analysis of primary and secondary data for evidence-based decision-making</li>
+                        <li><i class="fas fa-check"></i> Developed information management products including dashboards and standardized reports</li>
+                        <li><i class="fas fa-check"></i> Provided technical support and training on data collection methodologies</li>
+                        <li><i class="fas fa-check"></i> Performed geospatial and statistical analysis for regional and global comparisons</li>
+                        <li><i class="fas fa-check"></i> Supported development of web-based data portals and tracking systems</li>
+                        <li><i class="fas fa-check"></i> Coordinated with partners for data sharing and interoperability</li>
+                        <li><i class="fas fa-check"></i> Managed biometric registration data for refugee populations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Dec 2017 – Nov 2018</div>
+                <div class="timeline-content">
+                    <h3>Monitoring & Evaluation (Project Control Assistant)</h3>
+                    <h4>UNHCR, Melkadida Sub-Office | Ethiopia</h4>
+                    <ul class="responsibilities">
+                        <li><i class="fas fa-check"></i> Developed and strengthened M&E procedures and systems</li>
+                        <li><i class="fas fa-check"></i> Monitored project activities, expenditures, and progress towards objectives</li>
+                        <li><i class="fas fa-check"></i> Prepared and submitted progress reports on all project activities</li>
+                        <li><i class="fas fa-check"></i> Developed monitoring and impact indicators for project success measurement</li>
+                        <li><i class="fas fa-check"></i> Conducted assessments of existing M&E systems and provided recommendations</li>
+                        <li><i class="fas fa-check"></i> Coordinated with implementing partners for data collection and reporting</li>
+                        <li><i class="fas fa-check"></i> Conducted field visits for data verification and quality assurance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Dec 2016 – Nov 2017</div>
+                <div class="timeline-content">
+                    <h3>IT Operations Assistant</h3>
+                    <h4>UNHCR, Melkadida Sub-Office | Ethiopia</h4>
+                    <ul class="responsibilities">
+                        <li><i class="fas fa-check"></i> Oversaw database use, maintenance, and technical support for biometric verification</li>
+                        <li><i class="fas fa-check"></i> Managed IT equipment maintenance at distribution points and reception halls</li>
+                        <li><i class="fas fa-check"></i> Installed hardware and software upgrades for operational efficiency</li>
+                        <li><i class="fas fa-check"></i> Provided on-site technical support and training for staff</li>
+                        <li><i class="fas fa-check"></i> Monitored network connections and implemented data backup procedures</li>
+                        <li><i class="fas fa-check"></i> Maintained IT inventory and asset management systems</li>
+                        <li><i class="fas fa-check"></i> Supported telecommunications systems and equipment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Additional Experience -->
+            <div class="timeline-item">
+                <div class="timeline-date">2015 – 2016</div>
+                <div class="timeline-content">
+                    <h3>IT Support Specialist</h3>
+                    <h4>Freelance & Contract Positions | Ethiopia</h4>
+                    <ul class="responsibilities">
+                        <li><i class="fas fa-check"></i> Provided IT support services for small businesses and organizations</li>
+                        <li><i class="fas fa-check"></i> Set up and maintained computer networks and systems</li>
+                        <li><i class="fas fa-check"></i> Developed basic database solutions for client needs</li>
+                        <li><i class="fas fa-check"></i> Conducted hardware and software troubleshooting</li>
+                        <li><i class="fas fa-check"></i> Provided training on basic computer applications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education & Certifications -->
+<section class="education">
+    <div class="container">
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="education-grid">
+            <div class="education-card">
+                <h3>MSc Data Analytics & Information Management System</h3>
+                <div class="education-meta">
+                    <i class="fas fa-university"></i> Arden University, London | 2022 - 2025 (Expected)
+                </div>
+                <p>Advanced studies in data analytics, information systems management, business intelligence, machine learning, and big data technologies. Focus on practical applications in business environments.</p>
+                <p><strong>Key Modules:</strong> Data Mining, Statistical Analysis, Database Management, Business Intelligence, Machine Learning, Information Systems Strategy</p>
+            </div>
+
+            <div class="education-card">
+                <h3>MSc Web Design and Development</h3>
+                <div class="education-meta">
+                    <i class="fas fa-university"></i> UNICAF University, Lusaka | 2022 - 2025 (Expected)
+                </div>
+                <p>Comprehensive web development and design principles with modern technologies. Focus on user experience, responsive design, and full-stack development.</p>
+                <p><strong>Key Modules:</strong> Advanced Web Technologies, User Experience Design, Mobile Application Development, E-Commerce Systems, Web Security</p>
+            </div>
+
+            <div class="education-card">
+                <h3>BSc Computer Science</h3>
+                <div class="education-meta">
+                    <i class="fas fa-university"></i> Jigjiga University, Ethiopia | 2015 - 2020
+                </div>
+                <p>Fundamental computer science principles and practical software development skills. Comprehensive understanding of algorithms, data structures, and software engineering.</p>
+                <p><strong>Key Modules:</strong> Programming Fundamentals, Database Systems, Software Engineering, Computer Networks, Operating Systems, Data Structures</p>
+                <p><strong>Thesis:</strong> "Design and Implementation of a Student Information Management System"</p>
+            </div>
+
+            <div class="education-card">
+                <h3>Diploma in Information Technology</h3>
+                <div class="education-meta">
+                    <i class="fas fa-university"></i> Jigjiga Polytechnic College | 2013 - 2016
+                </div>
+                <p>Comprehensive training in hardware, networking, and IT support services. Practical skills in computer maintenance, network administration, and technical support.</p>
+                <p><strong>Key Areas:</strong> Computer Hardware, Network Administration, Technical Support, System Maintenance, Troubleshooting</p>
+            </div>
+        </div>
+
+        <div class="certifications">
+            <h3 style="text-align: center; margin-bottom: 2rem;">Professional Certifications</h3>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h4>Professional Certificates</h4>
+                    <ul class="cert-list">
+                        <li><i class="fas fa-certificate"></i> Operations Management Strategy - Metropolitan School of Business (Jun 2021)</li>
+                        <li><i class="fas fa-certificate"></i> Management Information Systems - Metropolitan School of Business (Apr 2021)</li>
+                        <li><i class="fas fa-certificate"></i> Humanitarian Information Management - disasterready.org (Mar 2021)</li>
+                        <li><i class="fas fa-certificate"></i> Crisis Management Leadership - disasterready.org (Mar 2021)</li>
+                        <li><i class="fas fa-certificate"></i> Project Management Professional (PMP) Preparation - Online Course (2020)</li>
+                        <li><i class="fas fa-certificate"></i> Data Analytics with Python - Online Certification (2020)</li>
+                    </ul>
+                </div>
+
+                <div class="education-card">
+                    <h4>UNHCR & Humanitarian Certifications</h4>
+                    <ul class="cert-list">
+                        <li><i class="fas fa-certificate"></i> Program Management - UNHCR GLCOPS (Mar 2018)</li>
+                        <li><i class="fas fa-certificate"></i> Project Management Development - HUMENTUM (Mar 2018)</li>
+                        <li><i class="fas fa-certificate"></i> Financial Management - HUMENTUM (Mar 2018)</li>
+                        <li><i class="fas fa-certificate"></i> UN Humanitarian Civil-Military Coordination (Mar 2018)</li>
+                        <li><i class="fas fa-certificate"></i> Protection in Humanitarian Action - UNHCR (2017)</li>
+                        <li><i class="fas fa-certificate"></i> Refugee Protection and Assistance - UNHCR (2017)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Training Section -->
+<section class="training">
+    <div class="container">
+        <h2 class="section-title">Professional Training</h2>
+        <div class="training-categories">
+            <div class="training-category">
+                <h3>Program Management and Coordination</h3>
+                <ul class="training-list">
+                    <li><i class="fas fa-check"></i> Certification Program in Program Management (CP-PM/PM2) - Self Study</li>
+                    <li><i class="fas fa-check"></i> Advance of Program Management - UNHCR Online Courses</li>
+                    <li><i class="fas fa-check"></i> Program Management Module of Coordination - UNHCR Online Courses</li>
+                    <li><i class="fas fa-check"></i> Program Management Module of Monitoring, Reporting, Evaluation and Audit - UNHCR Online Courses</li>
+                    <li><i class="fas fa-check"></i> Program Management Module of Budgeting and Resource Mobilization - UNHCR Global Online Courses</li>
+                    <li><i class="fas fa-check"></i> Organizing the Planning Process - UNHCR Global Online Courses</li>
+                    <li><i class="fas fa-check"></i> Developing the Operations Plan - UNHCR Global Online Courses</li>
+                    <li><i class="fas fa-check"></i> Results-Based Management - UNHCR Training</li>
+                    <li><i class="fas fa-check"></i> Strategic Planning and Management - Professional Development</li>
+                </ul>
+            </div>
+
+            <div class="training-category">
+                <h3>Information Management and Technology</h3>
+                <ul class="training-list">
+                    <li><i class="fas fa-check"></i> Information Security Awareness - UNHCR Global Learning Centre for ICT</li>
+                    <li><i class="fas fa-check"></i> ICT Information Security Awareness Training (InfoSec)</li>
+                    <li><i class="fas fa-check"></i> Social Engineering - UNHCR Global Learning Centre for ICT</li>
+                    <li><i class="fas fa-check"></i> Mobile Device and Wireless Networks Training - UNHCR Global Learning Centre for ICT</li>
+                    <li><i class="fas fa-check"></i> Preventing Sexual Exploitation and Abuse (PSEA) Training - UNHCR GLC MLC</li>
+                    <li><i class="fas fa-check"></i> Inter-Agency Coordination Course (IACC)</li>
+                    <li><i class="fas fa-check"></i> UNICEF Fundamentals of Humanitarian Action Learning Program</li>
+                    <li><i class="fas fa-check"></i> Data Protection and Privacy - Professional Training</li>
+                    <li><i class="fas fa-check"></i> Cloud Computing Fundamentals - Online Course</li>
+                    <li><i class="fas fa-check"></i> Database Management Systems - Advanced Training</li>
+                </ul>
+            </div>
+
+            <div class="training-category">
+                <h3>Leadership and Innovation</h3>
+                <ul class="training-list">
+                    <li><i class="fas fa-check"></i> Leading with Innovation Course</li>
+                    <li><i class="fas fa-check"></i> Managing Innovation Course</li>
+                    <li><i class="fas fa-check"></i> Driving Innovation: A Leader's Guide to Ownership and Accountability for Creative Teams</li>
+                    <li><i class="fas fa-check"></i> Creative Collaboration Course</li>
+                    <li><i class="fas fa-check"></i> Transformational Leadership Course</li>
+                    <li><i class="fas fa-check"></i> Decision-Making Strategies for Optimal Team Performance</li>
+                    <li><i class="fas fa-check"></i> Critical Thinking For Self Development Course</li>
+                    <li><i class="fas fa-check"></i> Team Building and Management - Professional Development</li>
+                    <li><i class="fas fa-check"></i> Conflict Resolution and Negotiation Skills</li>
+                    <li><i class="fas fa-check"></i> Effective Communication in the Workplace</li>
+                </ul>
+            </div>
+
+            <div class="training-category">
+                <h3>Security and Protection</h3>
+                <ul class="training-list">
+                    <li><i class="fas fa-check"></i> Basic Security in the Field - UNHCR</li>
+                    <li><i class="fas fa-check"></i> Advance Security in the Field - UNHCR</li>
+                    <li><i class="fas fa-check"></i> United Nations Security Management System (UNSMS) - UNDSS</li>
+                    <li><i class="fas fa-check"></i> Crisis Management Leadership Team: Fatality and Repatriation Management</li>
+                    <li><i class="fas fa-check"></i> World Vision Security Awareness in National Theatres Training (SAINT)</li>
+                    <li><i class="fas fa-check"></i> Sexual Gender-Based Violence (SGBV) Level I, II, III - UNHCR e-Learning</li>
+                    <li><i class="fas fa-check"></i> GBVIMS training workshop - UNHCR in Addis Ababa</li>
+                    <li><i class="fas fa-check"></i> Child Protection in Emergency Settings</li>
+                    <li><i class="fas fa-check"></i> Protection Mainstreaming in Humanitarian Action</li>
+                    <li><i class="fas fa-check"></i> Emergency Preparedness and Response</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills">
+    <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3><i class="fas fa-database"></i> Data Analysis & Management</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check"></i> Power BI & Tableau <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> SQL & Database Design <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> Python (Pandas, NumPy) <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> Data Visualization <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> Statistical Analysis <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> ETL Processes <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> Data Quality Assurance <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> R Programming <span class="skill-level">Intermediate</span></li>
+                    <li><i class="fas fa-check"></i> Machine Learning Basics <span class="skill-level">Intermediate</span></li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h3><i class="fas fa-map-marked-alt"></i> GIS & Data Collection</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check"></i> Geographic Information Systems <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> Field Data Collection <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> Kobo Toolbox & ODK <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> Spatial Analysis <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> GPS Mapping <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> Humanitarian Data <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> Survey Design <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> ArcGIS & QGIS <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> Remote Sensing Basics <span class="skill-level">Intermediate</span></li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h3><i class="fas fa-laptop-code"></i> Web & Development</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check"></i> HTML5, CSS3, JavaScript <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> React.js & Vue.js <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> Node.js & Express <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> Database Management <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> RESTful APIs <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> WordPress Development <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> UI/UX Design <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> PHP & Laravel <span class="skill-level">Intermediate</span></li>
+                    <li><i class="fas fa-check"></i> Python Django <span class="skill-level">Intermediate</span></li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h3><i class="fas fa-cogs"></i> Information Systems</h3>
+                <ul class="skill-list">
+                    <li><i class="fas fa-check"></i> Management Information Systems <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> System Design & Architecture <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> Database Administration <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> Cloud Computing (AWS, Azure) <span class="skill-level">Intermediate</span></li>
+                    <li><i class="fas fa-check"></i> IT Infrastructure <span class="skill-level">Expert</span></li>
+                    <li><i class="fas fa-check"></i> Network Management <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> Cybersecurity <span class="skill-level">Intermediate</span></li>
+                    <li><i class="fas fa-check"></i> Business Process Modeling <span class="skill-level">Advanced</span></li>
+                    <li><i class="fas fa-check"></i> IT Project Management <span class="skill-level">Advanced</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Info -->
+<section class="contact-info">
+    <div class="container">
+        <h2 class="section-title">Contact Information</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email</h3>
+                <p>primemohanad@gmail.com</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Phone</h3>
+                <p>+971 58 301 6522</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Location</h3>
+                <p>Dubai, UAE</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>Languages</h3>
+                <p>Somali, English, Arabic, Amharic</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">Mohamed<span>Abdi</span></div>
+                <p>Data Analyst & Web Developer with 11+ years of experience creating digital solutions that drive business growth and operational efficiency.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="mailto:primemohanad@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Me</a></li>
+                    <li><a href="web-design.html">Web Design</a></li>
+                    <li><a href="data-analysis.html">Data Analysis</a></li>
+                    <li><a href="contact-form.html">Start Project</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-envelope"></i> primemohanad@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +971 58 301 6522</p>
+                <p><i class="fas fa-map-marker-alt"></i> Dubai, UAE</p>
+                <p><i class="fas fa-graduation-cap"></i> MSc Data Analytics & Web Development</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 Mohamed Abdi. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile Menu Toggle
+    document.querySelector('.mobile-menu').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+    });
+    
+    // Back to Top Button
+    const backToTopButton = document.querySelector('.back-to-top');
+    
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            backToTopButton.classList.add('visible');
+        } else {
+            backToTopButton.classList.remove('visible');
+        }
+    });
+    
+    backToTopButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    // Smooth Scrolling for Anchor Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                document.querySelector('.nav-links').classList.remove('active');
+            }
+        });
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.remove('active');
+        });
+    });
+</script>
